@@ -1,255 +1,32 @@
-# 📩 AI Scam Message Detector using NLP
+# SMS spam classification
 
-## 🧠 Project Overview
+[Open the notebook](scam_detector.ipynb) · [Example prediction](prediction_example.png) · [Confusion matrix](confusion_matrix.png) · [ROC curve](roc_curve.png)
 
-This project builds an AI-powered Spam Message Detector using Natural Language Processing (NLP) and Machine Learning techniques.
+This project compares logistic regression models for classifying SMS messages as **ham** or **spam**. A spam label does not establish whether a message is fraudulent.
 
-The model analyzes SMS text messages and predicts whether the message is:
+## Experiment
 
-- ✅ **Ham (Normal Message)**
-- ⚠️ **Spam (Scam Message)**
+The SMS Spam Collection contains 5,572 messages, including 747 spam messages. The notebook cleans the text, constructs TF-IDF features from individual words and word pairs, and compares standard and class-weighted logistic regression.
 
-This system helps detect fraudulent or suspicious messages automatically.
+## Results and limitations
 
----
+The last classification report in the notebook covers 1,115 messages, including 150 spam messages.
 
-## 🎯 Project Objectives
+| Spam precision | Spam recall | Spam F1 |
+| --- | --- | --- |
+| 0.93 | 0.90 | 0.92 |
 
-- Detect scam/spam SMS messages using machine learning
-- Perform real-world NLP preprocessing
-- Build a high-accuracy classification model
-- Enable real-time message prediction
-- Save trained model for future use
+**Evaluation caveat** — The notebook fits TF-IDF before splitting the messages. This lets the test messages influence vocabulary and term weights. Treat the scores as exploratory. The saved plots precede the final class-weighted fit and should be interpreted separately.
 
----
+For a cleaner comparison, split the raw messages first, fit a scikit-learn pipeline on the training messages only, then evaluate both models on the same untouched test set. Regenerate the plots for the selected model.
 
-## 📊 Dataset Information
+## Run locally
 
-- Dataset Name: **SMS Spam Collection Dataset**
-- Total Messages: **5,572**
-- Classes:
-  - **Ham (Normal Messages)** — 4,825
-  - **Spam Messages** — 747
+Place the SMS Spam Collection file named `spam.csv` beside the notebook. The first cell reads Latin-1 text from columns `v1` and `v2`.
 
-The dataset contains real SMS messages labeled as spam or normal.
+```bash
+python -m pip install notebook pandas numpy scikit-learn matplotlib joblib
+jupyter notebook scam_detector.ipynb
+```
 
----
-
-## 🛠 Technologies Used
-
-- Python
-- Pandas
-- NumPy
-- Scikit-learn
-- Natural Language Processing (NLP)
-- TF-IDF Vectorization
-- Logistic Regression
-- Matplotlib
-- Joblib
-
----
-
-## ⚙️ Machine Learning Workflow
-
-The following steps were performed:
-
-### 1️⃣ Data Cleaning
-- Removed unnecessary columns
-- Renamed columns for clarity
-- Converted labels (Ham = 0, Spam = 1)
-
-### 2️⃣ Text Preprocessing
-- Converted text to lowercase
-- Removed special characters
-- Removed extra spaces
-
-### 3️⃣ Feature Engineering
-- Applied **TF-IDF Vectorization**
-- Used unigrams and bigrams
-- Removed English stopwords
-
-### 4️⃣ Model Training
-Used:
-
-- Logistic Regression Classifier
-
-### 5️⃣ Model Evaluation
-Evaluated using:
-
-- Accuracy Score
-- Precision
-- Recall
-- F1-score
-- ROC Curve
-- Confusion Matrix
-
----
-
-## 📈 Model Performance
-
-| Metric | Value |
-|-------|------|
-| Accuracy | **~95%** |
-| Spam Precision | **~97%** |
-| Spam Recall | **~66–85%** |
-| ROC-AUC Score | **~0.98+** |
-
-The model successfully detects spam messages with high reliability.
-
----
-
-## 🔍 Example Prediction
-
-### Input Message:
-# 📩 AI Scam Message Detector using NLP
-
-## 🧠 Project Overview
-
-This project builds an AI-powered Spam Message Detector using Natural Language Processing (NLP) and Machine Learning techniques.
-
-The model analyzes SMS text messages and predicts whether the message is:
-
-- ✅ **Ham (Normal Message)**
-- ⚠️ **Spam (Scam Message)**
-
-This system helps detect fraudulent or suspicious messages automatically.
-
----
-
-## 🎯 Project Objectives
-
-- Detect scam/spam SMS messages using machine learning
-- Perform real-world NLP preprocessing
-- Build a high-accuracy classification model
-- Enable real-time message prediction
-- Save trained model for future use
-
----
-
-## 📊 Dataset Information
-
-- Dataset Name: **SMS Spam Collection Dataset**
-- Total Messages: **5,572**
-- Classes:
-  - **Ham (Normal Messages)** — 4,825
-  - **Spam Messages** — 747
-
-The dataset contains real SMS messages labeled as spam or normal.
-
----
-
-## 🛠 Technologies Used
-
-- Python
-- Pandas
-- NumPy
-- Scikit-learn
-- Natural Language Processing (NLP)
-- TF-IDF Vectorization
-- Logistic Regression
-- Matplotlib
-- Joblib
-
----
-
-## ⚙️ Machine Learning Workflow
-
-The following steps were performed:
-
-### 1️⃣ Data Cleaning
-- Removed unnecessary columns
-- Renamed columns for clarity
-- Converted labels (Ham = 0, Spam = 1)
-
-### 2️⃣ Text Preprocessing
-- Converted text to lowercase
-- Removed special characters
-- Removed extra spaces
-
-### 3️⃣ Feature Engineering
-- Applied **TF-IDF Vectorization**
-- Used unigrams and bigrams
-- Removed English stopwords
-
-### 4️⃣ Model Training
-Used:
-
-- Logistic Regression Classifier
-
-### 5️⃣ Model Evaluation
-Evaluated using:
-
-- Accuracy Score
-- Precision
-- Recall
-- F1-score
-- ROC Curve
-- Confusion Matrix
-
----
-
-## 📈 Model Performance
-
-| Metric | Value |
-|-------|------|
-| Accuracy | **~95%** |
-| Spam Precision | **~97%** |
-| Spam Recall | **~66–85%** |
-| ROC-AUC Score | **~0.98+** |
-
-The model successfully detects spam messages with high reliability.
-
----
-
-## 🔍 Example Prediction
-
-### Input Message:
-Congratulations! You won ₹50,000. Click here now!
-### Output:⚠️ Spam Detected
----
-
-## 💾 Saved Model Files
-
-The trained model and vectorizer are saved using Joblib:
-
-
-spam_detector_model.pkl
-tfidf_vectorizer.pkl
-
-
-These files allow future predictions without retraining.
-
----
-
-## 📂 Project Structure
-
-
-AI-Scam-Message-Detector/
-│
-├── scam_detector.ipynb
-├── spam.csv
-├── spam_detector_model.pkl
-├── tfidf_vectorizer.pkl
-├── README.md
-
-
----
-
-## 🚀 Future Improvements
-
-Planned enhancements:
-
-- Build interactive web application using **Streamlit**
-- Deploy model online
-- Add support for multilingual messages
-- Improve spam detection recall
-- Add deep learning models (LSTM)
-
----
-
-## 🧠 Key Learnings
-
-Through this project, the following skills were developed:
-
-- Natural Language Processing (NLP)
-- Text Cleaning Techniques
+Run the cells in order in a fresh working directory. The export cells write `spam_detector_model.pkl` and `tfidf_vectorizer.pkl` more than once. Keep each model paired with its fitted vectorizer.
