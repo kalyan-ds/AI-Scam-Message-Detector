@@ -1,32 +1,27 @@
 # SMS spam classification
 
-[Open the notebook](scam_detector.ipynb) · [Example prediction](prediction_example.png) · [Confusion matrix](confusion_matrix.png) · [ROC curve](roc_curve.png)
+[Evaluation notebook](scam_detector.ipynb) · [Original notebook with plots and export code](https://github.com/kalyan-ds/AI-Scam-Message-Detector/blob/5ac45c8112a7f50570b8f321365960410ec3e639/scam_detector.ipynb)
 
-This project compares logistic regression models for classifying SMS messages as **ham** or **spam**. A spam label does not establish whether a message is fraudulent.
+How many spam messages does class weighting catch, and how many legitimate messages does it flag? This project compares two logistic regression models on SMS Spam Collection labels. Spam classification alone cannot establish fraud.
 
-## Experiment
+## Held-out results
 
-The SMS Spam Collection contains 5,572 messages, including 747 spam messages. The notebook cleans the text, constructs TF-IDF features from individual words and word pairs, and compares standard and class-weighted logistic regression.
+After normalizing case and whitespace and removing duplicate messages, 5,157 examples remained. A stratified split (seed 42) assigned 4,125 to training and 1,032 to testing. Each pipeline learns its TF-IDF vocabulary and inverse document frequencies exclusively from training messages.
 
-## Results and limitations
+| Class weights | Spam caught / 128 | False alarms / 904 | Spam F1 | Accuracy |
+| --- | ---: | ---: | ---: | ---: |
+| Uniform | 90 | 0 | 0.826 | 96.3% |
+| Balanced | 120 | 8 | 0.938 | 98.4% |
 
-The last classification report in the notebook covers 1,115 messages, including 150 spam messages.
+Balancing caught 30 additional spam messages at the cost of eight false alarms. Both models used the default decision rule. These results describe one split. Similar message templates may still appear on both sides.
 
-| Spam precision | Spam recall | Spam F1 |
-| --- | --- | --- |
-| 0.93 | 0.90 | 0.92 |
+## Reproduce
 
-**Evaluation caveat** — The notebook fits TF-IDF before splitting the messages. This lets the test messages influence vocabulary and term weights. Treat the scores as exploratory. The saved plots precede the final class-weighted fit and should be interpreted separately.
-
-For a cleaner comparison, split the raw messages first, fit a scikit-learn pipeline on the training messages only, then evaluate both models on the same untouched test set. Regenerate the plots for the selected model.
-
-## Run locally
-
-Place the SMS Spam Collection file named `spam.csv` beside the notebook. The first cell reads Latin-1 text from columns `v1` and `v2`.
+From the repository root, run the commands below and execute the notebook in order.
 
 ```bash
-python -m pip install notebook pandas numpy scikit-learn matplotlib joblib
+python -m pip install notebook pandas scikit-learn==1.8.0
 jupyter notebook scam_detector.ipynb
 ```
 
-Run the cells in order in a fresh working directory. The export cells write `spam_detector_model.pkl` and `tfidf_vectorizer.pkl` more than once. Keep each model paired with its fitted vectorizer.
+The notebook reads [spam.csv](spam.csv) using Latin-1 encoding. The confusion matrices use true labels as rows and predictions as columns, ordered ham then spam. Prior plots and serialized models belong to earlier experiments. This evaluation does not overwrite them.
